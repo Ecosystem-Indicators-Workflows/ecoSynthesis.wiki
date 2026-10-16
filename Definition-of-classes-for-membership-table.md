@@ -37,7 +37,7 @@ membership_matrix()
 
 # Canonical structure
 
-This could include multiple columns:
+The canonical structure could include multiple columns:
 
 ```
 source_id
@@ -66,5 +66,65 @@ tibble(
 )
 ```
 
-Additional columns to consider would be `interpreter` and the date the interpretation was `updated`
-.
+Additional columns to consider would be `interpreter` and the date the interpretation was `updated`.
+
+First implementation will only include a smaller set of core columns (`source_id, target_id, membership, interpreter`) and others will be implemented later or in other functions with expanded functionality.
+
+# Validation
+
+Consider including a function like `check_membership(x)` with output like
+
+```
+list(
+  valid = FALSE,
+  errors = c(
+    "membership values > 1",
+    "duplicated source-target relationships"
+  ),
+  warnings = c(
+    "source concept MVG023 has total membership 0.75"
+  )
+)
+```
+
+Then `validate_membership` is a wrapper:
+
+```
+validate_membership(x) {
+  res <- check_membership(x)
+
+  if (!res$valid)
+    stop(...)
+}
+```
+
+An additional `print.membership_check()` function could format the output for users:
+
+```
+✓ Membership values are numeric 
+✓ Membership values are within [0,1] 
+✓ No duplicated relationships 
+⚠ 12 source concepts have incomplete membership totals 
+✗ 3 source concepts have totals greater than 1
+```
+
+# Implementation Notes
+
+## Why S3 class
+
+We are using S3 classes, discussion on pros/cons and trade-offs for our consideration here: https://adv-r.hadley.nz/oo-tradeoffs.html
+
+## Testing method dispatch
+
+When testing custom methods, make sure to use a proper workflow while using devtools:
+
+1. code the method `print.myclass <- function(x, ...){}`
+2. S3 methods should be exported with `#' @export` 
+3. run `document()` before `load_all()` (this is how NAMESPACE will get properly updated)
+4. run `load_all()`
+
+If you skip `document()` and only run `load_all()`, it is possible to call the function directly with `print.myclass(instance_myclass)` and get the intended result, but it will use default print when calling `print(instance_myclass)`
+
+You can test method dispatch with `sloop::s3_dispatch(print(instance_myclass))`.
+
+See detailed discussion here: https://stackoverflow.com/questions/63449779/rs-s3-method-dispatching-does-not-work-when-sourcing-package
