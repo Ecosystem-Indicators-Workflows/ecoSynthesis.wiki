@@ -135,6 +135,232 @@ get_cool_sum <- function(x) {
 }
 ```
 
+# Syntax
+
+
+Variable and function names should use only lowercase letters, numbers, and `_`.
+Use underscores (`_`) (so called snake case) to separate words within a name.
+
+```R
+# Good
+day_one
+day_1
+
+# Bad
+DayOne
+dayone
+```
+
+Base R uses dots in function names (`contrib.url()`) and class names
+(`data.frame`), but it's better to reserve dots exclusively for the S3 object
+system. In S3, methods are given the name `function.class`; if you also use
+`.` in function and class names, you end up with confusing methods like
+`as.data.frame.data.frame()`.
+
+If you find yourself attempting to cram data into variable names (e.g. `model_2018`, `model_2019`, `model_2020`), consider using a list or data frame instead.
+
+Generally, variable names should be nouns and function names should be verbs.
+Strive for names that are concise and meaningful (this is not easy!).
+
+```R
+# Good
+day_one
+
+# Bad
+first_day_of_the_month
+djm1
+```
+
+Where possible, avoid re-using names of common functions and variables. This
+will cause confusion for the readers of your code.
+
+```R
+# Bad
+T <- FALSE
+c <- 10
+mean <- function(x) sum(x)
+```
+
+## Spacing
+
+### Commas
+
+Always put a space after a comma, never before, just like in regular English.
+
+```R
+# Good
+x[, 1]
+
+# Bad
+x[,1]
+x[ ,1]
+x[ , 1]
+```
+
+### Parentheses
+
+Do not put spaces inside or outside parentheses for regular function calls.
+
+```R
+# Good
+mean(x, na.rm = TRUE)
+      x * 2
+    else
+      x * 3
+  }
+```
+
+* When present, `else` should be on the same line as `}`.
+
+* Avoid implicit type coercion (e.g. from numeric to logical) in the condition of an if statement:
+
+  ```R
+  # Good
+  if (length(x) > 0) {
+    # do something
+  }
+
+  # Bad
+  if (length(x)) {
+    # do something
+  }
+  ```
+
+
+> [!NOTE]
+> `&` and `|` should never be used inside of an `if` clause because they can return vectors. Always use `&&` and `||` instead.
+
+
+> [!NOTE]
+> `ifelse(x, a, b)` is not a drop-in replacement for `if (x) a else b`. `ifelse()` is vectorised (i.e. if `length(x) > 1`, then `a` and `b`  will be recycled to match) and it is eager (i.e. both `a` and `b` will always be evaluated).
+
+
+### Control flow modifiers {#control-flow-modifiers}
+
+Syntax that affects control flow (like `return()`, `stop()`, `break`, or `next`) should always go in their own `{}` block:
+
+```R
+# Good
+if (y < 0) {
+  stop("Y is negative")
+}
+
+find_abs <- function(x) {
+  if (x > 0) {
+    return(x)
+  }
+  x * -1
+}
+
+for (x in xs) {
+  if (is_done(x)) {
+    break
+  }
+}
+
+# Bad
+if (y < 0) stop("Y is negative")
+
+find_abs <- function(x) {
+  if (x > 0) return(x)
+  x * -1
+}
+
+for (x in xs) {
+  if (is_done(x)) break
+}
+```
+
+### Switch statements
+
+* Avoid position-based `switch()` statements (i.e. prefer names).
+* Each element should go on its own line unless all element can fit on one line.
+* Elements that fall through to the following element should have a space after `=`.
+* Provide a fall-through error unless you have previously validated the input.
+
+```R
+# Good
+switch(x,
+  a = ,
+  b = 1,
+  c = 2,
+  stop("Unknown `x`", call. = FALSE)
+)
+
+# Bad
+switch(x,
+  a =,
+  b = 1,
+  c = 2
+)
+switch(x,
+  a = long_function_name1(), b = long_function_name2(),
+  c = long_function_name2()
+)
+switch(y, 1, 2, 3)
+```
+
+## Semicolons
+
+Semicolons are never recommended.
+In particular, don't put `;` at the end of a line, and don't use `;` to put multiple commands on one line.
+
+```R
+# Good
+my_helper()
+my_other_helper()
+
+# Bad
+my_helper();
+my_other_helper();
+
+{ my_helper(); my_other_helper() }
+```
+
+## Assignment
+
+Use `<-`, not `=`, for assignment.
+
+```R
+# Good
+x <- 5
+
+# Bad
+x = 5
+```
+
+## Data
+
+### Character vectors
+
+Use `"`, not `'`, for quoting text. The only exception is when the text already
+contains double quotes and no single quotes.
+
+```R
+# Good
+"Text"
+'Text with "quotes"'
+'<a href="http://style.tidyverse.org">A link</a>'
+
+# Bad
+'Text'
+'Text with "double" and \'single\' quotes'
+```
+
+### Logical vectors
+
+Prefer `TRUE` and `FALSE` over `T` and `F`.
+
+## Comments
+
+Each line of a comment should begin with the comment symbol and a single
+space: `# `
+
+In data analysis code, use comments to record important findings and analysis
+decisions. If you need comments to explain what your code is doing, consider
+rewriting your code to be clearer. 
+
+[syntax]: https://rdrr.io/r/base/Syntax.html
 
 # Style
 
