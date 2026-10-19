@@ -360,193 +360,6 @@ decisions. If you need comments to explain what your code is doing, consider
 rewriting your code to be clearer. 
 
 [syntax]: https://rdrr.io/r/base/Syntax.html
-
-# Pipes
-
-## Introduction
-
-Use `|>` to emphasise a sequence of actions, rather than the object that the actions are being performed on.
-
-The tidyverse has been designed to work particularly well with the pipe, but you can use it with any code, particularly in conjunction with the `_` placeholder.
-
-```R
-strings |>
-  str_replace("a", "b") |>
-  str_replace("x", "y")
-
-strings |>
-  gsub("a", "b", x = _) |>
-  gsub("x", "y", x = _)
-```
-
-Avoid using the pipe when:
-
-* You need to manipulate more than one object at a time. Reserve pipes for a
-  sequence of steps applied to one primary object.
-
-* There are meaningful intermediate objects that could be given
-  informative names.
-
-## Whitespace
-
-`|>` should always have a space before it, and should usually be followed by a new line. After the first step, each line should be indented by two spaces. This structure makes it easier to add new steps (or rearrange existing steps) and harder to overlook a step.
-
-```R
-# Good
-iris |>
-  summarize(across(where(is.numeric), mean), .by = Species) |>
-  pivot_longer(!Species, names_to = "measure", values_to = "value") |>
-  arrange(value)
-
-# Bad
-iris |> summarize(across(where(is.numeric), mean), .by = Species) |>
-pivot_longer(!Species, names_to = "measure", values_to = "value") |>
-arrange(value)
-```
-
-## Long lines
-
-If the arguments to a function don't all fit on one line, put each argument on
-its own line and indent:
-
-```R
-# Good
-iris |>
-  summarise(
-    Sepal.Length = mean(Sepal.Length),
-    Sepal.Width = mean(Sepal.Width),
-    .by = Species
-  )
-
-# Bad
-iris |>
-  summarise(Sepal.Length = mean(Sepal.Length), Sepal.Width = mean(Sepal.Width), .by = Species)
-```
-
-For data analysis, we recommend using the pipe whenever a function needs to span multiple lines, even if it's only a single step.
-
-```R
-# Bad
-summarise(
-  iris,
-  Sepal.Length = mean(Sepal.Length),
-  Sepal.Width = mean(Sepal.Width),
-  .by = Species
-)
-```
-
-## Short pipes
-
-It's ok to write a short pipe on a single line:
-
-```R
-# Ok
-iris |> subset(Species == "virginica") |> _$Sepal.Length
-iris |> summarise(width = Sepal.Width, .by = Species) |> arrange(width)
-```
-
-But because short pipes often become longer pipes, we recommend that you generally stick to one function per line:
-
-```R
-# Better
-iris |>
-  subset(Species == "virginica") |>
-  _$Sepal.Length
-
-iris |>
-  summarise(width = Sepal.Width, .by = Species) |>
-  arrange(width)
-```
-
-Sometimes it's useful to include a short pipe as an argument to a function in a
-longer pipe. Carefully consider whether the code is more readable with a short
-inline pipe (which doesn't require a lookup elsewhere) or if it's better to move
-the code outside the pipe and give it an evocative name.
-
-```R
-# Good
-x |>
-  semi_join(y |> filter(is_valid))
-
-# Ok
-x |>
-  select(a, b, w) |>
-  left_join(y |> select(a, b, v), join_by(a, b))
-
-# Better
-x_join <- x |> select(a, b, w)
-y_join <- y |> select(a, b, v)
-left_join(x_join, y_join, join_by(a, b))
-```
-
-## Assignment
-
-There are three acceptable forms of assignment:
-
-*   Variable name and assignment on separate lines:
-
-    ```R
-    iris_long <-
-      iris |>
-      gather(measure, value, -Species) |>
-      arrange(-value)
-    ```
-
-*   Variable name and assignment on the same line:
-
-    ```R
-    iris_long <- iris |>
-      gather(measure, value, -Species) |>
-      arrange(-value)
-    ```
-
-*   Assignment at the end of the pipe with `->`:
-
-    ```R
-    iris |>
-      gather(measure, value, -Species) |>
-      arrange(-value) ->
-      iris_long
-    ```
-
-I think that the third is the most natural to write, but makes reading a little
-harder: when the name comes first, it can act as a heading to remind
-you of the purpose of the pipe.
-
-## magrittr
-
-Tidyverse style guide recommends you use the base `|>` pipe instead of magrittr's `%>%`.
-
-```R
-# Good
-iris |>
-  summarise(width = Sepal.Width, .by = Species) |>
-  arrange(width)
-
-# Bad
-iris %>%
-  summarise(width = Sepal.Width, .by = Species) %>%
-  arrange(width)
-```
-
-The base pipe placeholder can only be used as a named argument. This guide adds that when you need to insert the left-hand side into an arbitrary argument position, magrittr's `.` placeholder is appropriate:
-
-This provides a clear exception to the general recommendation to prefer `|>` over `%>%`.
-
-```R
-# Error
-name <- "world"
-
-name |>
-  sprintf("Hello, %s!", _)
-#> Error: pipe placeholder can only be used as a named argument
-
-# Good
-name %>%
-  sprintf("Hello, %s!", .)
-#> [1] "Hello, world!"
-```
-
 # Functions
 
 ## Naming
@@ -739,3 +552,262 @@ x <- map_if(x, is_bare_list, recurse)
 # Objects like data frames are treated as leaves.
 x <- map_if(x, is_bare_list, recurse)
 ```
+
+
+# Pipes
+
+## Introduction
+
+Use `|>` to emphasise a sequence of actions, rather than the object that the actions are being performed on.
+
+The tidyverse has been designed to work particularly well with the pipe, but you can use it with any code, particularly in conjunction with the `_` placeholder.
+
+```R
+strings |>
+  str_replace("a", "b") |>
+  str_replace("x", "y")
+
+strings |>
+  gsub("a", "b", x = _) |>
+  gsub("x", "y", x = _)
+```
+
+Avoid using the pipe when:
+
+* You need to manipulate more than one object at a time. Reserve pipes for a
+  sequence of steps applied to one primary object.
+
+* There are meaningful intermediate objects that could be given
+  informative names.
+
+## Whitespace
+
+`|>` should always have a space before it, and should usually be followed by a new line. After the first step, each line should be indented by two spaces. This structure makes it easier to add new steps (or rearrange existing steps) and harder to overlook a step.
+
+```R
+# Good
+iris |>
+  summarize(across(where(is.numeric), mean), .by = Species) |>
+  pivot_longer(!Species, names_to = "measure", values_to = "value") |>
+  arrange(value)
+
+# Bad
+iris |> summarize(across(where(is.numeric), mean), .by = Species) |>
+pivot_longer(!Species, names_to = "measure", values_to = "value") |>
+arrange(value)
+```
+
+## Long lines
+
+If the arguments to a function don't all fit on one line, put each argument on
+its own line and indent:
+
+```R
+# Good
+iris |>
+  summarise(
+    Sepal.Length = mean(Sepal.Length),
+    Sepal.Width = mean(Sepal.Width),
+    .by = Species
+  )
+
+# Bad
+iris |>
+  summarise(Sepal.Length = mean(Sepal.Length), Sepal.Width = mean(Sepal.Width), .by = Species)
+```
+
+For data analysis, we recommend using the pipe whenever a function needs to span multiple lines, even if it's only a single step.
+
+```R
+# Bad
+summarise(
+  iris,
+  Sepal.Length = mean(Sepal.Length),
+  Sepal.Width = mean(Sepal.Width),
+  .by = Species
+)
+```
+
+## Short pipes
+
+It's ok to write a short pipe on a single line:
+
+```R
+# Ok
+iris |> subset(Species == "virginica") |> _$Sepal.Length
+iris |> summarise(width = Sepal.Width, .by = Species) |> arrange(width)
+```
+
+But because short pipes often become longer pipes, we recommend that you generally stick to one function per line:
+
+```R
+# Better
+iris |>
+  subset(Species == "virginica") |>
+  _$Sepal.Length
+
+iris |>
+  summarise(width = Sepal.Width, .by = Species) |>
+  arrange(width)
+```
+
+Sometimes it's useful to include a short pipe as an argument to a function in a
+longer pipe. Carefully consider whether the code is more readable with a short
+inline pipe (which doesn't require a lookup elsewhere) or if it's better to move
+the code outside the pipe and give it an evocative name.
+
+```R
+# Good
+x |>
+  semi_join(y |> filter(is_valid))
+
+# Ok
+x |>
+  select(a, b, w) |>
+  left_join(y |> select(a, b, v), join_by(a, b))
+
+# Better
+x_join <- x |> select(a, b, w)
+y_join <- y |> select(a, b, v)
+left_join(x_join, y_join, join_by(a, b))
+```
+
+## Assignment
+
+There are three acceptable forms of assignment:
+
+*   Variable name and assignment on separate lines:
+
+    ```R
+    iris_long <-
+      iris |>
+      gather(measure, value, -Species) |>
+      arrange(-value)
+    ```
+
+*   Variable name and assignment on the same line:
+
+    ```R
+    iris_long <- iris |>
+      gather(measure, value, -Species) |>
+      arrange(-value)
+    ```
+
+*   Assignment at the end of the pipe with `->`:
+
+    ```R
+    iris |>
+      gather(measure, value, -Species) |>
+      arrange(-value) ->
+      iris_long
+    ```
+
+I think that the third is the most natural to write, but makes reading a little
+harder: when the name comes first, it can act as a heading to remind
+you of the purpose of the pipe.
+
+## magrittr
+
+Tidyverse style guide recommends you use the base `|>` pipe instead of magrittr's `%>%`.
+
+```R
+# Good
+iris |>
+  summarise(width = Sepal.Width, .by = Species) |>
+  arrange(width)
+
+# Bad
+iris %>%
+  summarise(width = Sepal.Width, .by = Species) %>%
+  arrange(width)
+```
+
+The base pipe placeholder can only be used as a named argument. This guide adds that when you need to insert the left-hand side into an arbitrary argument position, magrittr's `.` placeholder is appropriate:
+
+This provides a clear exception to the general recommendation to prefer `|>` over `%>%`.
+
+```R
+# Error
+name <- "world"
+
+name |>
+  sprintf("Hello, %s!", _)
+#> Error: pipe placeholder can only be used as a named argument
+
+# Good
+name %>%
+  sprintf("Hello, %s!", .)
+#> [1] "Hello, world!"
+```
+
+# ggplot2
+
+
+## Introduction
+
+Styling suggestions for `+` used to separate ggplot2 layers are very similar to those for `|>` in pipelines.
+
+
+## Whitespace
+
+`+` should always have a space before it, and should be followed by a new line. This is true even if your plot has only two layers. After the first step, each line should be indented by two spaces.
+
+If you are creating a ggplot off of a dplyr pipeline, there should only be one level of indentation.
+
+```R
+# Good
+iris |>
+  filter(Species == "setosa") |>
+  ggplot(aes(x = Sepal.Width, y = Sepal.Length)) +
+  geom_point()
+
+# Bad
+iris |>
+  filter(Species == "setosa") |>
+  ggplot(aes(x = Sepal.Width, y = Sepal.Length)) +
+    geom_point()
+
+# Bad
+iris |>
+  filter(Species == "setosa") |>
+  ggplot(aes(x = Sepal.Width, y = Sepal.Length)) + geom_point()
+```
+
+
+## Long lines
+
+If the arguments to a ggplot2 layer don't all fit on one line, put each argument on its own line and indent:
+
+```R
+# Good
+iris |>
+  ggplot(aes(x = Sepal.Width, y = Sepal.Length, color = Species)) +
+  geom_point() +
+  labs(
+    x = "Sepal width, in cm",
+    y = "Sepal length, in cm",
+    title = "Sepal length vs. width of irises"
+  )
+
+# Bad
+iris |>
+  ggplot(aes(x = Sepal.Width, y = Sepal.Length, color = Species)) +
+  geom_point() +
+  labs(x = "Sepal width, in cm", y = "Sepal length, in cm", title = "Sepal length vs. width of irises")
+```
+
+ggplot2 allows you to do data manipulation, such as filtering or slicing, within the `data` argument. Avoid this, and instead do the data manipulation in a pipeline before starting plotting.
+
+```R
+# Good
+iris |>
+  filter(Species == "setosa") |>
+  ggplot(aes(x = Sepal.Width, y = Sepal.Length)) +
+  geom_point()
+
+# Bad
+ggplot(filter(iris, Species == "setosa"), aes(x = Sepal.Width, y = Sepal.Length)) +
+  geom_point()
+```
+
+
