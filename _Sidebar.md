@@ -4,6 +4,8 @@
   * [Contributing to ecoSynthesis](./Contributing-to-ecoSynthesis)
   * [Code Style Guide](./Code-Style-Guide)
   * [Function Documentation](./Function-Documentation)
+  * [Writing tests](./Testing)
+
 
 # EcoSynthesis Documentation & Resources
   * [Function Argument List](./Function-Argument-List)
