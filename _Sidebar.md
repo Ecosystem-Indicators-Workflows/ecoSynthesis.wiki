@@ -6,6 +6,8 @@
   * [Function Documentation](./Function-Documentation)
   * [Writing tests](./Testing)
 
+# Contributing on GitHub
+  * [Writing useful conventional commit messages](./Writing-commit-messages)
 
 # EcoSynthesis Documentation & Resources
   * [Function Argument List](./Function-Argument-List)
