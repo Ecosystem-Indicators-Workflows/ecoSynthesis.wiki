@@ -30,3 +30,11 @@ pkgdown::build_article("articles/TASVEG-example") # render!
 # pkgdown::build_article("articles/TASVEG-example", quiet = FALSE) # use this if there are errors, this will help locate the problem
 devtools::uninstall() # uninstall current version before another cycle of edits.
 ```
+
+## Build site
+
+In order to test any changes to the colour scheme, or structure of the documentation:
+
+```
+pkgdown::build_site()
+```
