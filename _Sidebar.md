@@ -5,6 +5,7 @@
   * [Code Style Guide](./Code-Style-Guide)
   * [Function Documentation](./Function-Documentation)
   * [Writing tests](./Testing)
+  * [Preview articles](./Adding-articles-to-pkgdown-documentation)
 
 # Contributing on GitHub
   * [Writing useful conventional commit messages](./Writing-commit-messages)
