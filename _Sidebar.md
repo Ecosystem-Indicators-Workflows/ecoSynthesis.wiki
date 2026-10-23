@@ -12,7 +12,7 @@
 
 # Conceptual framework
   * [Disagreement measures](./Formalising-the-classification-problem)
-  * [Aggregation of membership values](./Formalising-the-classification-problem)
+  * [Synthesis of results](./Formalising-the-synthesis-of-assignments)
 
 # EcoSynthesis Documentation & Resources
   * [Function Argument List](./Function-Argument-List)
