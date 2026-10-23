@@ -10,6 +10,10 @@
 # Contributing on GitHub
   * [Writing useful conventional commit messages](./Writing-commit-messages)
 
+# Conceptual framework
+  * [Disagreement measures](./Formalising-the-classification-problem)
+  * [Aggregation of membership values](./Formalising-the-classification-problem)
+
 # EcoSynthesis Documentation & Resources
   * [Function Argument List](./Function-Argument-List)
   * [Definition of classes for membership table](./Definition-of-classes-for-membership-table)
