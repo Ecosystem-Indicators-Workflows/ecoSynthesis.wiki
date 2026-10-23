@@ -40,15 +40,3 @@ Metrics and visualisation between rounds
 ### Spatial export / mapping
 
 This is mostly through spatial packages such as `sf`, `terra`, or `fasterize`. We wont develop function here, but will show examples in the notebook.
-
-## Formulas
-
-Some notes here for formulas we can use in the function documentation
-
-### Simple aggregation
-
-Given a total number of $X$ interpreters and $J$ target units, for any target unit $k$ such as $k \in 1...J$, a simple measure of support for $k$ is the proportion between the sum of membership values ($m$) across interpreters and the sum of membership values across interpreters and targets:
-
-$$
-p_k = \sum_{x}^{X} m_{kx} / \sum_{j}^{J} \sum_{x}^{X} m_{jx}
-$$
