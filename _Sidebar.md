@@ -16,6 +16,7 @@
 
 # EcoSynthesis Documentation & Resources
   * [Function Argument List](./Function-Argument-List)
+  * [User Example](./User-Example)
   * [Definition of classes for membership table](./Definition-of-classes-for-membership-table)
   * [Glossary](./Glossary)
 
