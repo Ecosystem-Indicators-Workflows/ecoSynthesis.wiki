@@ -70,10 +70,10 @@ Let:
 - $j=1,…,M$ denote interpreters.
 - $r = 1,\dots,R$ denote elicitation rounds.
 
-For source unit $i$, interpreter $j$ assigns a fuzzy membership vector during round $r$:
+For source unit $i$ , interpreter $j$ assigns a fuzzy membership vector during round $r$ :
 
-$$\boldsymbol{\mu}_{i,j}^{(r)}
-= [\mu_{i,j,1}^{(r)},\mu_{i,j,2}^{(r)},...,\mu_{i,j,K}^{(r)}]
+$$
+\boldsymbol{\mu}_{i,j}^{(r)} = [\mu_{i,j,1}^{\(r\)},\mu_{i,j,2}^{\(r\)},...,\mu_{i,j,K}^{\(r\)}]
 $$
 
 where
@@ -99,7 +99,7 @@ $$
   \)
 $$
 
-where $f(\cdot)$ is an aggregation function.
+where $f\(\cdot\)$ is an aggregation function.
 
 The framework does not prescribe a particular aggregation method. The arithmetic mean may be used as a convenient implementation for exploratory analyses and initial implementation, but alternative aggregation procedures may be equally appropriate depending on the elicitation methodology.
 
