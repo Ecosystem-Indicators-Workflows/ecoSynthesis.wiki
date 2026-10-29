@@ -1,39 +1,57 @@
 # Introduction
 
-Cross-referencing can be treated as the construction of a fuzzy crossmap between `source` classifications and `target` EFGs. Uncertainty arises from three distinct mechanisms: disagreement among interpreters, intrinsic ambiguity of the `source` unit, and the complexity of the mapping required to redistribute conceptual membership across `target` EFGs. The purpose of elicitation is not to eliminate uncertainty, but to distinguish uncertainty arising due to disagreement from uncertainty arising due to genuine ecological uncertainty or conceptual ambiguity, while making the assumptions embedded in the crossmap explicit, measurable, and traceable across rounds. 
+Cross-referencing can be treated as the construction of a fuzzy crossmap between `source` classifications and `target` EFGs. Each cross-reference represents a distribution of membership from a source unit across one or more target categories.
 
-This wiki page attempts to articulate some conceptual issues concerning disagreement and uncertainty in cross-referencing, and identifies some alternative measures of disagreement and uncertainty that will inform subsequent rounds of cross-reference elicitation, and that will help with interpreting, and communicating variation among experts and uncertainty in cross-referencing.
+Within this framework, uncertainty arises from two fundamentally different sources. First, interpreters may disagree about how a source unit should be classified. Second, a source unit may be inherently ambiguous, requiring membership to be distributed across multiple target categories even when interpreters agree. The purpose of elicitation is therefore not to eliminate uncertainty, but to distinguish uncertainty arising from disagreement from uncertainty arising from genuine ecological ambiguity, while making the assumptions embedded in the crossmap explicit, measurable, and traceable across successive rounds.
 
-# Agreement and uncertainty as Properties of Cross-Maps
+This page outlines a conceptual framework for understanding agreement and uncertainty in fuzzy cross-references and identifies a set of measures that can be used to characterise variation among experts, identify problematic source units, and evaluate convergence during iterative elicitation.
 
-Agreement and uncertainty speak to two complementary analytical questions.
+# Agreement and Uncertainty as Properties of Cross-Maps
 
-**Agreement**
+Agreement and uncertainty describe two complementary properties of a fuzzy crossmap.
 
-Agreement principally concerns the similarity or variation of cross-maps among interpreters, and agreement measures quantify questions such as:
+## Agreement
+
+Agreement concerns the similarity or variation of cross-maps among interpreters. Agreement measures quantify the extent to which experts produce similar membership allocations and address questions such as:
 
 * Are interpreters allocating memberships similarly?
-* Do _particular source units_ generate disagreement?
+* Do particular source units generate disagreement?
 * Is a specific interpreter systematically different from the group?
 * Does disagreement decline during successive IDEA rounds?
 
-**Uncertainty**
+Agreement is therefore a property of variation *between interpreters*.
 
-Uncertainty concerns the _structure of memberships within a cross-map_, and uncertainty measures quantify questions such as:
+## Uncertainty
 
-* How uncertain is an individual interpreter?
-* How uncertain is the aggregated classification?
-* Is uncertainty caused by ambiguity or by disagreement?
+Uncertainty concerns the structure of membership distributions within a crossmap. It reflects the extent to which a source unit can be confidently associated with a single target category, or whether membership must be distributed across multiple categories.
+
+Uncertainty measures address questions such as:
+
+* How concentrated or diffuse is a classification?
 * Does a source unit sit near the boundary between EFG concepts?
+* Is the consensus classification dominated by a single EFG or shared across several?
+* Does uncertainty decline during successive IDEA rounds?
 
-These questions describe properties of the membership distributions themselves.
+Uncertainty is therefore a property of the membership distribution itself.
 
-Importantly, disagreement and uncertainty are not equivalent - a source unit may exhibit:
+Importantly, uncertainty does not necessarily imply disagreement. A source unit may exhibit high uncertainty because all interpreters agree that it spans multiple EFG concepts. Conversely, interpreters may disagree strongly while each remains individually confident in their classification.
+
+As a result, a source unit may exhibit:
 
 * high agreement and high uncertainty;
 * low uncertainty and high disagreement;
 * high levels of both;
 * or low levels of both.
 
-Distinguishing these situations is a central objective of the conceptual framework here.
+Distinguishing these situations is a central objective of the framework.
 
+## Interpreting Agreement and Uncertainty Together
+
+Agreement and uncertainty provide complementary information about the quality and interpretation of a cross-reference.
+
+| | Low Uncertainty | High Uncertainty |
+|---|---|---|
+| **High Agreement** | Clear consensus. The source is strongly associated with a single EFG. | Shared ambiguity. Interpreters agree that the source spans multiple EFG concepts. |
+| **Low Agreement** | Competing interpretations. Interpreters disagree despite relatively clear category definitions. | Complex case. Both disagreement and ecological ambiguity are high. |
+
+This distinction allows disagreement among interpreters to be separated from ambiguity inherent in the classification problem itself, supporting more targeted discussion and interpretation during cross-reference elicitation.
