@@ -277,6 +277,6 @@ where d(⋅)d(⋅) may be any suitable distance measure between membership vec
 | Construct   | Metric (nominal implementation, alternatives TBD) |
 | ----------- | ------------------------------------------------- |
 | Agreement   | Average pairwise Euclidean distance $D_i(r)$​     |
-| Uncertainty | Shannon entropy $Ei(r)$​                          |
-| Convergence | $ΔDi(r)$, $ΔEi(r)$​                               |
-| Stability   | $Si(r)​$                                          |
+| Uncertainty | Shannon entropy $E_i(r)$​                        |
+| Convergence | $\Delta E_i(r), \Delta D_i(r)$                               |
+| Stability   | ${S}_{i} (r)​$                                          |
